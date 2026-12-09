@@ -14,8 +14,8 @@ try {
 } catch (error) {
   if (error.code !== "EEXIST") throw error;
 }
-const password = readFileSync(passwordFile, "utf8").trim();
-if (!/^[A-Za-z0-9_-]{24}$/.test(password)) throw new Error("Use a generated 24-character link password file.");
+const password = readFileSync(passwordFile, "utf8").replace(/\r?\n$/, "");
+if (!password.trim() || /[\r\n]/.test(password)) throw new Error("Provide a password on one line.");
 const salt = randomBytes(16);
 const iv = randomBytes(12);
 const key = pbkdf2Sync(password, salt, 600_000, 32, "sha256");

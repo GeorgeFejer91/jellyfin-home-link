@@ -6,23 +6,16 @@ const status = document.querySelector("#status");
 const open = form.querySelector("button");
 
 async function getEnvelope() {
-  const response = await fetch(new URL("./link.json", import.meta.url));
+  const response = await fetch(new URL("./link.json", import.meta.url), { cache: "no-store" });
   if (!response.ok) throw new Error("Link data is unavailable.");
   const data = await response.json();
   if (data.version !== 1) throw new Error("Unsupported link data.");
   return data;
 }
 
-async function prepareForm() {
+function prepareForm() {
   if (!globalThis.crypto?.subtle) {
     status.textContent = "Open the HTTPS link in a current browser.";
-    return;
-  }
-  let envelope;
-  try {
-    envelope = await getEnvelope();
-  } catch {
-    status.textContent = "The link is unavailable. Reload the page to try again.";
     return;
   }
   form.addEventListener("submit", async (event) => {
@@ -33,6 +26,15 @@ async function prepareForm() {
     password.removeAttribute("aria-invalid");
     status.textContent = "";
     open.disabled = true;
+    let envelope;
+    try {
+      envelope = await getEnvelope();
+    } catch {
+      status.textContent = "The link is unavailable. Check your internet connection and try again.";
+      open.disabled = false;
+      password.focus();
+      return;
+    }
     try {
       const destination = await decryptDestination(entered, envelope);
       location.replace(destination);
@@ -73,3 +75,5 @@ async function measureAction() {
 
 prepareForm();
 measureAction().catch(() => { open.dataset.labelFit = "unavailable"; });
+navigator.serviceWorker?.register(new URL("./sw.js", import.meta.url), { updateViaCache: "none" })
+  .catch((error) => console.warn("The app could not cache its sign-in page.", error));
