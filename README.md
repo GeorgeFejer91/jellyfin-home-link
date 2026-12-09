@@ -12,6 +12,8 @@ Open the deployed page and install it from your browser. [Jellyfin Home](https:/
 
 Enter the link password once with **Open automatically on this device** selected. The app remembers the Jellyfin address on that device and opens the web player directly on later launches. Connect to your home Wi-Fi each time. The first unlock needs an internet connection. If you want to enter the link password again or the server address changes, reset the remembered address in the same browser. [Reset Jellyfin Home](https://georgefejer91.github.io/jellyfin-home-link/?unlock=1)
 
+If the launcher stays on **Opening Jellyfin…**, tap **Open Jellyfin in a new tab** to retry from your home Wi-Fi.
+
 ## Update the destination
 
 Run `node scripts/seal.mjs <jellyfin-http-url> <private-password-file>` from the repository root. Keep the password file outside the repository. The command creates a strong random password if that file does not exist, or reads the existing one-line password. Deploy `docs/` from `main` and verify the link on the home network. Use a new private password file and deploy the newly encrypted destination to rotate the password. Jellyfin continues to manage access to the local server.

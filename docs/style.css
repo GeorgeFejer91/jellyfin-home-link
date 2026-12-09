@@ -18,10 +18,10 @@ body {
 main { inline-size: min(100%, 23rem); min-inline-size: 0; }
 h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.2; }
 p { margin: 0; color: #d3c8bf; overflow-wrap: break-word; }
-form { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
+form:not([hidden]) { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
 label { font-weight: 600; }
 
-input[type="password"], button {
+input[type="password"], button, #direct-link {
   min-inline-size: 0;
   min-block-size: 2.75rem;
   padding: .5rem .75rem;
@@ -34,7 +34,7 @@ input[type="password"] { border-color: #928175; color: inherit; background: #272
 input[aria-invalid="true"] { border-color: #efad99; }
 .remember { display: flex; align-items: center; gap: .625rem; min-block-size: 2.75rem; font-weight: 400; }
 .remember input { flex: 0 0 auto; inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: #eabea2; }
-button {
+button, #direct-link:not([hidden]) {
   display: grid;
   place-items: center;
   border-color: transparent;
@@ -45,5 +45,6 @@ button {
   overflow-wrap: break-word;
 }
 button:disabled { opacity: .7; }
+#direct-link { margin-block-start: .75rem; }
 :focus-visible { outline: 2px solid #fbddc8; outline-offset: 3px; }
-#status { min-block-size: 1.5em; color: #f3b8a6; }
+#status { margin-block-start: .75rem; min-block-size: 1.5em; color: #f3b8a6; }
