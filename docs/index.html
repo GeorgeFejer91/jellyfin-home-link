@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Jellyfin Home</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./unlock.mjs"></script>
+</head>
+<body>
+  <main>
+    <h1>Jellyfin Home</h1>
+    <p>Connect to your home Wi-Fi and enter the link password.</p>
+    <form>
+      <label for="password">Link password</label>
+      <input id="password" type="password" autocomplete="off" required aria-describedby="status">
+      <button type="submit" disabled>Open Jellyfin</button>
+      <p id="status" role="status" aria-atomic="true"></p>
+    </form>
+    <noscript><p>Enable JavaScript to open the link.</p></noscript>
+  </main>
+</body>
+</html>
