@@ -1,13 +1,16 @@
 const cachePrefix = "jellyfin-home-link-shell-";
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const appRoot = self.registration.scope;
 const assets = ["./", "./style.css", "./unlock.mjs", "./crypto.mjs"];
 const assetUrls = assets.map((path) => new URL(path, appRoot).href);
+const explicitIndex = new URL("./index.html", appRoot).href;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) =>
-    cache.addAll(assetUrls.map((url) => new Request(url, { cache: "reload" }))),
-  ));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(assetUrls.map((url) => new Request(url, { cache: "reload" })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -23,11 +26,10 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   url.search = "";
-  if (!assetUrls.includes(url.href)) return;
-  event.respondWith(fetch(event.request).catch(async (error) => {
+  const key = url.href === explicitIndex ? appRoot : url.href;
+  if (!assetUrls.includes(key)) return;
+  event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const fallback = await cache.match(url.href);
-    if (!fallback) throw error;
-    return fallback;
-  }));
+    return (await cache.match(key)) ?? fetch(event.request);
+  })());
 });

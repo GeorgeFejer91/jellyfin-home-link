@@ -21,7 +21,7 @@ p { margin: 0; color: #d3c8bf; overflow-wrap: break-word; }
 form { display: grid; gap: .75rem; margin-block-start: 1.5rem; }
 label { font-weight: 600; }
 
-input, button {
+input[type="password"], button {
   min-inline-size: 0;
   min-block-size: 2.75rem;
   padding: .5rem .75rem;
@@ -30,8 +30,10 @@ input, button {
   font: inherit;
 }
 
-input { border-color: #928175; color: inherit; background: #272320; }
+input[type="password"] { border-color: #928175; color: inherit; background: #272320; }
 input[aria-invalid="true"] { border-color: #efad99; }
+.remember { display: flex; align-items: center; gap: .625rem; min-block-size: 2.75rem; font-weight: 400; }
+.remember input { flex: 0 0 auto; inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: #eabea2; }
 button {
   display: grid;
   place-items: center;

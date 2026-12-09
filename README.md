@@ -10,7 +10,7 @@ Open the deployed page and install it from your browser. [Jellyfin Home](https:/
 - **Android.** In Chrome, open the menu and choose **Install app** or **Add to Home screen**. [Chrome Help](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid)
 - **PC.** In Chrome or Brave, use the install icon in the address bar or choose **Install page as app** from the browser menu. [Chrome Help](https://support.google.com/chrome/answer/9658361) · [Brave Help](https://support.brave.app/hc/en-us/articles/39077114659597-How-do-I-install-and-use-Web-Apps-in-Brave)
 
-The app loads the current link configuration from GitHub Pages when you submit the password. Open it with an internet connection while connected to your home Wi-Fi.
+Enter the link password once with **Open automatically on this device** selected. The app remembers the Jellyfin address on that device and opens the web player directly on later launches. Connect to your home Wi-Fi each time. The first unlock needs an internet connection. If you want to enter the link password again or the server address changes, reset the remembered address in the same browser. [Reset Jellyfin Home](https://georgefejer91.github.io/jellyfin-home-link/?unlock=1)
 
 ## Update the destination
 
