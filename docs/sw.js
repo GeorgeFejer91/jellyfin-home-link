@@ -1,7 +1,8 @@
 const cachePrefix = "jellyfin-home-link-shell-";
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const appRoot = self.registration.scope;
-const assets = ["./", "./style.css", "./unlock.mjs", "./crypto.mjs"];
+const assets = ["./", "./install.html", "./style.css", "./unlock.mjs",
+  "./crypto.mjs", "./install.mjs", "./measure-action.mjs"];
 const assetUrls = assets.map((path) => new URL(path, appRoot).href);
 const explicitIndex = new URL("./index.html", appRoot).href;
 

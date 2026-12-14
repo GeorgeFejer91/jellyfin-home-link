@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d1b19">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'">
+  <title>Install Jellyfin Home</title>
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/head-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/head-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./install.mjs"></script>
+</head>
+<body>
+  <main id="install-panel">
+    <h1>Install Jellyfin Home</h1>
+    <div id="install-action" hidden>
+      <button id="install" type="button">Install app</button>
+    </div>
+    <ul>
+      <li><strong>Windows.</strong> Use the install icon in Chrome or Edge’s address bar.</li>
+      <li><strong>Android.</strong> In Chrome, open the menu and choose <strong>Install and create shortcut → Install</strong>.</li>
+      <li><strong>iPhone or iPad.</strong> In Safari, use <strong>Share → Add to Home Screen</strong> and turn on <strong>Open as Web App</strong> if shown.</li>
+    </ul>
+    <a class="launcher-link" href="./">Open Jellyfin Home</a>
+    <p id="status" role="status" aria-atomic="true"></p>
+  </main>
+</body>
+</html>

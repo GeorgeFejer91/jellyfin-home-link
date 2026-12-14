@@ -1,3 +1,5 @@
+import { measureAction } from "./measure-action.mjs";
+
 const addressKey = `jellyfin-home:${new URL("./", import.meta.url).pathname}:destination`;
 const form = document.querySelector("form");
 const password = document.querySelector("#password");
@@ -5,6 +7,7 @@ const remember = document.querySelector("#remember");
 const status = document.querySelector("#status");
 const open = form.querySelector("button");
 const directLink = document.querySelector("#direct-link");
+const installLink = document.querySelector("#install-link");
 
 function restoreDestination() {
   try {
@@ -42,12 +45,13 @@ async function getEnvelope() {
 function openJellyfin(destination) {
   form.hidden = true;
   document.querySelector("#intro").hidden = true;
+  installLink.hidden = true;
   status.textContent = "Opening Jellyfin…";
   directLink.href = destination;
   directLink.hidden = false;
   setTimeout(() => {
     status.textContent = "Still opening? Use the link below on your home Wi-Fi.";
-    measureAction(directLink).catch(() => { directLink.dataset.labelFit = "unavailable"; });
+    measureAction(directLink);
   }, 2_000);
   // Give the browser time to render the alternate link before it starts navigating.
   setTimeout(() => location.replace(destination), 50);
@@ -106,35 +110,13 @@ function prepareForm() {
   open.disabled = false;
 }
 
-async function measureAction(action) {
-  const { prepareWithSegments, measureLineStats, measureNaturalWidth } =
-    await import("./vendor/pretext/layout.js");
-  await document.fonts.ready;
-  let styleKey;
-  let prepared;
-  new ResizeObserver(([entry]) => {
-    const style = getComputedStyle(action);
-    const font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    const letterSpacing = Number.parseFloat(style.letterSpacing) || 0;
-    const key = `${font}/${letterSpacing}`;
-    if (key !== styleKey) {
-      prepared = prepareWithSegments(action.textContent, font, { letterSpacing });
-      styleKey = key;
-    }
-    const { width, height } = entry.contentRect;
-    const lines = measureLineStats(prepared, width).lineCount;
-    const fits = lines === 1 && measureNaturalWidth(prepared) <= width - 1
-      && Number.parseFloat(style.lineHeight) <= height + 1;
-    action.dataset.labelFit = fits ? "single-line" : "wrap";
-  }).observe(action);
-}
-
 const storedDestination = restoreDestination();
 if (storedDestination) {
   openJellyfin(storedDestination);
 } else {
   prepareForm();
-  measureAction(open).catch(() => { open.dataset.labelFit = "unavailable"; });
+  installLink.hidden = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  measureAction(open);
   navigator.serviceWorker?.register(new URL("./sw.js", import.meta.url), { updateViaCache: "none" })
     .catch((error) => console.warn("The app could not cache its sign-in page.", error));
 }
